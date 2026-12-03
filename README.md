@@ -4,7 +4,16 @@ Two NeoForge mods for Minecraft 1.21.1 that fill a new world with medieval realm
 towns, villages and hamlets, the lands of pillagers between them, and roads joining them all. Everything is planned
 with the world and built as its chunks generate, on the land as it is.
 
-**Status:** alpha. Use a new world; land generated before the mods were added is not changed.
+## Read this first
+
+- **Not in a playable state yet.** This is an early alpha.
+- **Made with three AIs** (Claude, ChatGPT and Gemini), so expect a lot of bugs and issues.
+- **New worlds only.** Do not use it on an existing world.
+- **Only tested with FreeTerraForged 1.0.0032** (its
+  [1.21.1 unstable build](https://github.com/etcodehome/freeterraforged)); other terrain has not been tested in play.
+- **Slow:** a new world takes a long time to load and to generate. [Worldgen Accelerator](https://github.com/agneht26-dotcom/wgaccel)
+  speeds it up a bit.
+- **The first roads take longer to generate** than the ones after them.
 
 ## Settlements 2.0 (`settlements2`)
 
@@ -27,10 +36,8 @@ and inns along them.
 
 ## Works best with
 
-- Free TerraForged (its 1.21.1 unstable builds) for the terrain;
+- FreeTerraForged (1.0.0032, its 1.21.1 unstable build) for the terrain: the only terrain it has been tested with;
 - Worldgen Accelerator for faster world generation.
-
-Both are optional.
 
 ## Building
 
