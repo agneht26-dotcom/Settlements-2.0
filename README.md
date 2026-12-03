@@ -15,6 +15,17 @@ with the world and built as its chunks generate, on the land as it is.
   speeds it up a bit.
 - **The first roads take longer to generate** than the ones after them.
 
+## Screenshots
+
+<img src="screenshots/01-walled-town-and-fields.webp" alt="A walled town with a moat, ringed by fields and forest" width="100%">
+
+<img src="screenshots/02-town-and-distant-city.webp" alt="A walled town among fields, a city in the distance" width="49%"> <img src="screenshots/03-city-walls-over-river.webp" alt="A city's walls and gate towers bridging a river" width="49%">
+<img src="screenshots/04-river-town-and-bridge.webp" alt="A town by a river with a stone bridge" width="49%"> <img src="screenshots/05-village-on-river-bend.webp" alt="A village on a river bend with its fields" width="49%">
+<img src="screenshots/06-forest-village-and-windmill.webp" alt="A village and windmill in a forest clearing" width="49%"> <img src="screenshots/07-village-fields-in-forest.webp" alt="A village's fields cut out of the forest" width="49%">
+<img src="screenshots/08-walled-town-in-forest.webp" alt="A small walled town in a forest" width="49%"> <img src="screenshots/09-towns-in-a-valley.webp" alt="A town and a city in a wide valley" width="49%">
+
+*These are cherry-picked results: there are a lot of issues in the mod at the moment.*
+
 ## Settlements 2.0 (`settlements2`)
 
 - **Settlements of every size:** capitals and cities walled several times over with their suburbs and fields, market
