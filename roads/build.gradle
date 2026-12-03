@@ -1,0 +1,78 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.140'
+}
+
+// Settlements 2.0: Roads (ROADS.md §11.7, R15): its own mod and jar. For now it needs Settlements 2 installed: it joins
+// Settlements 2's settlements and uses Settlements 2's planner core, which is inside Settlements 2's jar (two jars must
+// not carry the same packages). Running without Settlements 2 (vanilla villages, R16 later) means moving the core into a
+// library both jars carry.
+evaluationDependsOn(':neoforge')
+
+version = roads_version
+
+base {
+    archivesName = roads_mod_id
+}
+
+neoForge {
+    version = project.neo_version
+
+    mods {
+        "${roads_mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    compileOnly project(':core')
+    compileOnly files(project(':neoforge').sourceSets.main.output.classesDirs)
+}
+
+tasks.named('compileJava') {
+    dependsOn ':neoforge:compileJava'
+}
+
+// The GPL's text and the credits (TongDaWay's and RoadWeaver's pieces) travel with the jar.
+tasks.named('jar') {
+    from(rootProject.file('LICENSE'))
+    from(rootProject.file('THIRD_PARTY_NOTICES.txt'))
+    from(rootProject.file('LICENSES')) { into 'LICENSES' }
+}
+
+// ./gradlew :roads:installRoads: builds the Roads jar and puts it in every folder of s2.modsDirs (local.properties),
+// replacing older Roads jars (Settlements 2's own installMod leaves them alone: their names start "settlements2_roads-").
+tasks.register('installRoads') {
+    group = 'settlements2'
+    description = 'Builds the Settlements 2.0: Roads jar and puts it in each mods folder of s2.modsDirs (local.properties).'
+    dependsOn tasks.named('jar')
+    doLast {
+        def props = new Properties()
+        def local = rootProject.file('local.properties')
+        if (local.exists()) {
+            local.withInputStream { props.load(it) }
+        }
+
+        def dirs = (props.getProperty('s2.modsDirs') ?: '').split(';').collect { it.trim() }.findAll { !it.isEmpty() }
+        if (dirs.isEmpty()) {
+            throw new GradleException('No mods folders: set s2.modsDirs in local.properties (see LOCAL.md).')
+        }
+
+        def built = tasks.named('jar').get().archiveFile.get().asFile
+        dirs.each { path ->
+            def dir = new File(path)
+            if (!dir.isDirectory()) {
+                throw new GradleException("No such mods folder: ${path}")
+            }
+
+            dir.listFiles().findAll { it.name.startsWith("${roads_mod_id}-") && it.name.endsWith('.jar') }.each { old ->
+                if (!old.delete()) {
+                    throw new GradleException("Cannot remove ${old} (is the game or the server still running?)")
+                }
+            }
+
+            java.nio.file.Files.copy(built.toPath(), new File(dir, built.name).toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            println "Installed ${built.name} in ${path}"
+        }
+    }
+}

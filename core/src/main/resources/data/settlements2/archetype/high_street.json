@@ -1,0 +1,47 @@
+{
+  "id": "settlements2:high_street",
+  "name": "High-street town",
+  "_comment": "One long main street that is also the market; plots behind it, back lanes (Thame).",
+  "tiers": [
+    "market_town",
+    "town"
+  ],
+  "weight": 12,
+  "fit": {
+    "flat": 1.2
+  },
+  "centre": "flat",
+  "seeds": {
+    "pattern": "axis",
+    "aspect": [
+      3.0,
+      5.0
+    ],
+    "axis": "valley"
+  },
+  "growth": {
+    "mode": "distance",
+    "slope": 30,
+    "river_crossing": 6
+  },
+  "rings": {
+    "count": {
+      "market_town": 1,
+      "town": 1
+    }
+  },
+  "citadel": {
+    "chance": 0.3,
+    "placement": "high_edge"
+  },
+  "plaza": 0.0,
+  "bridges": [
+    1,
+    1
+  ],
+  "gates": [
+    2,
+    3
+  ],
+  "merge": 0.5
+}

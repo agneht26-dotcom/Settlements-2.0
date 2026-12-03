@@ -1,0 +1,222 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.140'
+}
+
+// The planner core is compiled into the mod jar (and grouped with the mod in dev runs).
+evaluationDependsOn(':core')
+
+base {
+    archivesName = mod_id
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+        // CI's check in a real world: plans and generates the settlement nearest the centre, draws it, stops.
+        smoke {
+            server()
+            systemProperty 'settlements2.smoke', 'true'
+            // (5 GB and 4 processors, inside the user's limit of 2026-11-29: "only use 4 threads and 8 gb ram max" (Gradle's
+            // 2 GB beside it); 2026-11-25 to 11-29 it was 12 GB and 14, 2026-11-23 to 11-25 4 GB and 4.)
+            jvmArgument '-Xmx3g'
+            jvmArgument '-XX:MaxMetaspaceSize=512m'
+            jvmArgument '-XX:ReservedCodeCacheSize=128m'
+            jvmArgument '-XX:ActiveProcessorCount=4'
+            systemProperty 'settlements2.smoke.tier', providers.gradleProperty('s2.smokeTier').getOrElse('')
+            systemProperty 'settlements2.smoke.climate', providers.gradleProperty('s2.smokeClimate').getOrElse('')
+            systemProperty 'settlements2.smoke.at', providers.gradleProperty('s2.smokeAt').getOrElse('')
+            systemProperty 'settlements2.smoke.riverProbe', providers.gradleProperty('s2.riverProbe').getOrElse('0')
+            systemProperty 'settlements2.castleNbt', providers.gradleProperty('s2.castleNbt').getOrElse('')
+            systemProperty 'settlements2.landmarkNbt', providers.gradleProperty('s2.landmarkNbt').map { rootProject.file(it).absolutePath }.getOrElse('')
+            systemProperty 'java.awt.headless', 'true'
+            programArgument '--nogui'
+        }
+        // The smoke run as a new world in the game (ROADS.md §11.8): with Settlements 2.0: Roads loaded, its loading
+        // held until every settlement within a small radius (runs/hold/config, 2048) is planned, then the smoke's check.
+        // For the hold, its bars' lines in the log, and Roads' handlers, which the smoke run skips.
+        holdSmoke {
+            server()
+            gameDirectory = file('runs/hold')
+            systemProperty 'settlements2.smoke', 'true'
+            systemProperty 'settlements2.smoke.hold', 'true'
+            systemProperty 'java.awt.headless', 'true'
+            // (The user's cap, 2026-11-29: 4 threads and 8 GB, as runSmoke; an 8192 world's 523 plans fitted in 12 GB, and
+            // may not in 5: check its log. -Ps2.holdHeap changes it for one run, within the cap.)
+            jvmArgument '-Xmx' + providers.gradleProperty('s2.holdHeap').getOrElse('3g')
+            jvmArgument '-XX:MaxMetaspaceSize=512m'
+            jvmArgument '-XX:ReservedCodeCacheSize=128m'
+            jvmArgument '-XX:ActiveProcessorCount=4'
+            // (-Ps2.smokeMinutes=60 for -Ps2.radius=8192: the watchdog's 20 minutes are not enough for its 523 plans.)
+            systemProperty 'settlements2.smoke.minutes', providers.gradleProperty('s2.smokeMinutes').getOrElse('20')
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+            sourceSet project(':core').sourceSets.main
+        }
+        // (The Roads project is set up after this one, so its source set is read late.)
+        "${roads_mod_id}" {
+            modSourceSets.add(provider { project(':roads').sourceSets.main })
+        }
+    }
+}
+
+// Only holdSmoke loads Roads (the other runs as before).
+neoForge.runs.configureEach { run ->
+    if (run.name == 'holdSmoke') {
+        run.loadedMods = [neoForge.mods."${mod_id}", neoForge.mods."${roads_mod_id}"]
+    } else {
+        run.loadedMods = [neoForge.mods."${mod_id}"]
+    }
+}
+
+tasks.matching { it.name == 'runHoldSmoke' }.configureEach {
+    dependsOn ':roads:classes'
+    doFirst {
+        def dir = file('runs/hold')
+        // (-Ps2.keepWorld: the last run's world started again, to check what it saved: the roads read back.)
+        if (!providers.gradleProperty('s2.keepWorld').isPresent()) {
+            delete new File(dir, 'world')
+        }
+        new File(dir, 'config').mkdirs()
+        new File(dir, 'server.properties').text = ['level-seed=settlements2', 'online-mode=false', 'spawn-protection=0', 'max-tick-time=-1'].join(System.lineSeparator()) + System.lineSeparator()
+        // (A small radius, so the wait is a few minutes: the rest of each file filled in with the defaults at the start.
+        // -Ps2.radius=8192: the game's default, about 25-35 minutes.)
+        def radius = providers.gradleProperty('s2.radius').getOrElse('2048')
+        // (Its radius is in the [world] section since the config was sectioned: a top-level line was dropped for the default.)
+        new File(dir, 'config/settlements2-common.toml').text = '[world]' + System.lineSeparator() + 'radius = ' + radius + System.lineSeparator()
+        new File(dir, 'config/settlements2_roads-common.toml').text = 'radius = ' + radius + System.lineSeparator()
+    }
+}
+
+dependencies {
+    implementation project(':core')
+    // Dev runs (the CI smoke test) need JTS on the game's class path too; the jar carries it by jar-in-jar.
+    additionalRuntimeClasspath 'org.locationtech.jts:jts-core:1.20.0'
+    // JTS ships inside the mod jar (Minecraft has Gson already, not JTS).
+    jarJar(implementation('org.locationtech.jts:jts-core')) {
+        version {
+            strictly '[1.20.0,2.0)'
+            prefer '1.20.0'
+        }
+    }
+}
+
+tasks.named('jar') {
+    from project(':core').sourceSets.main.output
+    // The GPL's text and the credits (watabou, TongDaWay, RoadWeaver's MIT notice) travel with the jar.
+    from(rootProject.file('LICENSE'))
+    from(rootProject.file('THIRD_PARTY_NOTICES.txt'))
+    from(rootProject.file('LICENSES')) { into 'LICENSES' }
+}
+
+// The smoke run starts from a fresh world on CI's seed every time (locally it drew a random seed and would have
+// reused the last run's world, whose chunks were already built).
+tasks.matching { it.name == 'runSmoke' }.configureEach {
+    doFirst {
+        def dir = file('run')
+        delete new File(dir, 'world')
+        dir.mkdirs()
+        // (-Ps2.levelType=freeterraforged:freeterraforged: the smoke world made by Free TerraForged, for checking a new FTF
+        // build, LIST-35 1g.7; its jar in run/mods.)
+        def props = ['level-seed=settlements2', 'online-mode=false', 'spawn-protection=0', 'max-tick-time=-1']
+        def type = providers.gradleProperty('s2.levelType').getOrElse('')
+        if (type) {
+            props << ('level-type=' + type)
+        }
+        new File(dir, 'server.properties').text = props.join(System.lineSeparator()) + System.lineSeparator()
+        // (-Ps2.smokeWorld=<a save folder>: the smoke world starts from that world's settings (level.dat, its datapacks,
+        // the settlements' atlas), no chunks: the same land and the same sites planned afresh, for a fault seen in the
+        // user's world (1g.19). Use the Free TerraForged version that world was made with, in run/mods.)
+        // (Not named `from`: inside copy {} that hid the spec's from(), "No signature of method: String.call()".)
+        def saved = providers.gradleProperty('s2.smokeWorld').getOrElse('')
+        if (saved) {
+            def world = new File(dir, 'world')
+            copy { from(new File(saved, 'level.dat')); into(world) }
+            copy { from(new File(saved, 'datapacks')); into(new File(world, 'datapacks')) }
+            copy { from(new File(saved, 'data')) { include 'settlements2_*' }; into(new File(world, 'data')) }
+        }
+    }
+}
+
+// Local sessions on the user's PC (LOCAL.md): the mods folders to install into and the game logs to read, from the
+// untracked local.properties at the repo root (paths separated by ';').
+def localProps = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.exists()) {
+    localFile.withInputStream { localProps.load(it) }
+}
+
+def localList = { String key ->
+    (localProps.getProperty(key) ?: '').split(';').collect { it.trim() }.findAll { !it.isEmpty() }
+}
+
+// ./gradlew installMod: builds the jar and puts it in every folder of s2.modsDirs, replacing older Settlements 2 jars.
+tasks.register('installMod') {
+    group = 'settlements2'
+    description = 'Builds the mod jar and puts it in each mods folder of s2.modsDirs (local.properties), replacing older Settlements 2 jars.'
+    dependsOn tasks.named('jar')
+    doLast {
+        def dirs = localList('s2.modsDirs')
+        if (dirs.isEmpty()) {
+            throw new GradleException('No mods folders: set s2.modsDirs in local.properties (see LOCAL.md).')
+        }
+
+        def built = tasks.named('jar').get().archiveFile.get().asFile
+        dirs.each { path ->
+            def dir = new File(path)
+            if (!dir.isDirectory()) {
+                throw new GradleException("No such mods folder: ${path}")
+            }
+
+            dir.listFiles().findAll { it.name.startsWith("${mod_id}-") && it.name.endsWith('.jar') }.each { old ->
+                if (!old.delete()) {
+                    throw new GradleException("Cannot remove ${old} (is the game or the server still running?)")
+                }
+            }
+
+            java.nio.file.Files.copy(built.toPath(), new File(dir, built.name).toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            println "Installed ${built.name} in ${path}"
+        }
+    }
+}
+
+// ./gradlew modLog: the Settlements 2 lines, the warnings and errors and their stack traces, of every log in s2.logs.
+tasks.register('modLog') {
+    group = 'settlements2'
+    description = 'Prints the Settlements 2 lines, warnings and errors (with stack traces) of each game log in s2.logs (local.properties).'
+    doLast {
+        def logs = localList('s2.logs')
+        if (logs.isEmpty()) {
+            throw new GradleException('No logs: set s2.logs in local.properties (see LOCAL.md).')
+        }
+
+        logs.each { path ->
+            def file = new File(path)
+            println "==== ${path}" + (file.exists() ? " (written ${new Date(file.lastModified())})" : ' (missing)')
+            if (file.exists()) {
+                boolean trace = false
+                file.eachLine('UTF-8') { line ->
+                    boolean ours = line.contains('Settlements 2') || line.contains('settlements2') || line.contains('/ERROR]') || line.contains('/WARN]')
+                    // (A log entry's further lines, an exception and its stack trace, do not start with its time.)
+                    boolean more = trace && !line.startsWith('[')
+                    if (ours || more) {
+                        println line
+                    }
+
+                    trace = ours || more
+                }
+            }
+        }
+    }
+}

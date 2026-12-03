@@ -1,0 +1,7 @@
+# Windows batch files need CRLF line endings; everything else as is.
+*.bat text eol=crlf
+gradlew text eol=lf
+*.png binary
+*.jar binary
+*.nbt binary
+*.s2castle binary

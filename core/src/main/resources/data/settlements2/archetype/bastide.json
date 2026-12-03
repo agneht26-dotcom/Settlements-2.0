@@ -1,0 +1,54 @@
+{
+  "id": "settlements2:bastide",
+  "name": "Bastide",
+  "_comment": "A planned town: rectangular walls, grid streets, an arcaded square in the middle (Monpazier).",
+  "tiers": [
+    "market_town",
+    "town",
+    "city"
+  ],
+  "weight": 8,
+  "requires": {
+    "flat": {
+      "max_slope": 0.12
+    }
+  },
+  "fit": {
+    "flat": 1.5
+  },
+  "centre": "flat",
+  "seeds": {
+    "pattern": "grid",
+    "aspect": [
+      1.0,
+      1.6
+    ],
+    "axis": "random"
+  },
+  "growth": {
+    "mode": "distance",
+    "slope": 30,
+    "river_crossing": 6
+  },
+  "rings": {
+    "count": {
+      "market_town": 1,
+      "town": 1,
+      "city": 1
+    }
+  },
+  "citadel": {
+    "chance": 0.25,
+    "placement": "high_edge"
+  },
+  "plaza": 1.0,
+  "bridges": [
+    1,
+    1
+  ],
+  "gates": [
+    4,
+    6
+  ],
+  "merge": 0.85
+}

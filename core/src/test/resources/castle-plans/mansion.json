@@ -1,0 +1,2966 @@
+{
+ "counted": 34,
+ "doors": [
+  {
+   "a": "c2-B1",
+   "b": "beer",
+   "floor": "B1",
+   "kind": "door",
+   "pt": [
+    6,
+    -10
+   ]
+  },
+  {
+   "a": "beer",
+   "b": "wine",
+   "floor": "B1",
+   "kind": "door",
+   "pt": [
+    13,
+    -6
+   ]
+  },
+  {
+   "a": "out",
+   "b": "gate",
+   "floor": "G",
+   "kind": "gate",
+   "pt": [
+    21,
+    -38
+   ],
+   "size": [
+    3,
+    5
+   ]
+  },
+  {
+   "a": "gate",
+   "b": "court",
+   "floor": "G",
+   "kind": "gate",
+   "pt": [
+    21,
+    -29
+   ],
+   "size": [
+    3,
+    5
+   ]
+  },
+  {
+   "a": "gate",
+   "b": "entry",
+   "floor": "G",
+   "kind": "door",
+   "pt": [
+    23,
+    -33.5
+   ]
+  },
+  {
+   "a": "out",
+   "b": "entry",
+   "floor": "G",
+   "kind": "door",
+   "pt": [
+    28,
+    -38
+   ]
+  },
+  {
+   "a": "entry",
+   "b": "court",
+   "floor": "G",
+   "kind": "door",
+   "pt": [
+    28,
+    -29
+   ]
+  },
+  {
+   "a": "entry",
+   "b": "c1-G",
+   "floor": "G",
+   "kind": "door",
+   "pt": [
+    33,
+    -33.5
+   ]
+  },
+  {
+   "a": "out",
+   "b": "coach",
+   "floor": "G",
+   "kind": "gate",
+   "pt": [
+    9.5,
+    -38
+   ],
+   "size": [
+    4,
+    4
+   ]
+  },
+  {
+   "a": "coach",
+   "b": "court",
+   "floor": "G",
+   "kind": "gate",
+   "pt": [
+    14.5,
+    -29
+   ],
+   "size": [
+    4,
+    4
+   ]
+  },
+  {
+   "a": "out",
+   "b": "stables",
+   "floor": "G",
+   "kind": "gate",
+   "pt": [
+    23,
+    0
+   ],
+   "size": [
+    5,
+    5
+   ]
+  },
+  {
+   "a": "stables",
+   "b": "court",
+   "floor": "G",
+   "kind": "gate",
+   "pt": [
+    23,
+    -12
+   ],
+   "size": [
+    5,
+    5
+   ]
+  },
+  {
+   "a": "court",
+   "b": "larder",
+   "floor": "G",
+   "kind": "door",
+   "pt": [
+    10,
+    -15.5
+   ]
+  },
+  {
+   "a": "court",
+   "b": "bakehouse",
+   "floor": "G",
+   "kind": "door",
+   "pt": [
+    10,
+    -24
+   ]
+  },
+  {
+   "a": "court",
+   "b": "withdraw",
+   "floor": "G",
+   "kind": "door",
+   "pt": [
+    33,
+    -25
+   ]
+  },
+  {
+   "a": "kitchen",
+   "b": "larder",
+   "floor": "G",
+   "kind": "door",
+   "pt": [
+    7,
+    -12
+   ]
+  },
+  {
+   "a": "kitchen",
+   "b": "c2-G",
+   "floor": "G",
+   "kind": "door",
+   "pt": [
+    6,
+    -10
+   ]
+  },
+  {
+   "a": "larder",
+   "b": "bakehouse",
+   "floor": "G",
+   "kind": "door",
+   "pt": [
+    5,
+    -19
+   ]
+  },
+  {
+   "a": "c0-G",
+   "b": "solar",
+   "floor": "G",
+   "kind": "door",
+   "pt": [
+    37.5,
+    -12
+   ]
+  },
+  {
+   "a": "solar",
+   "b": "withdraw",
+   "floor": "G",
+   "kind": "door",
+   "pt": [
+    37.5,
+    -21
+   ]
+  },
+  {
+   "a": "c2-F1",
+   "b": "shall",
+   "floor": "F1",
+   "kind": "door",
+   "pt": [
+    6,
+    -10
+   ]
+  },
+  {
+   "a": "shall",
+   "b": "hall",
+   "floor": "F1",
+   "kind": "door",
+   "pt": [
+    21,
+    -6
+   ]
+  },
+  {
+   "a": "hall",
+   "b": "c0-F1",
+   "floor": "F1",
+   "kind": "door",
+   "pt": [
+    33,
+    -9.5
+   ]
+  },
+  {
+   "a": "hall",
+   "b": "cgal-n",
+   "floor": "F1",
+   "kind": "door",
+   "pt": [
+    27,
+    -12
+   ]
+  },
+  {
+   "a": "shall",
+   "b": "lgallery",
+   "floor": "F1",
+   "kind": "door",
+   "pt": [
+    7,
+    -12
+   ]
+  },
+  {
+   "a": "lgallery",
+   "b": "cgal-w",
+   "floor": "F1",
+   "kind": "door",
+   "pt": [
+    10,
+    -20.5
+   ]
+  },
+  {
+   "a": "c0-F1",
+   "b": "throne",
+   "floor": "F1",
+   "kind": "door",
+   "pt": [
+    37.5,
+    -12
+   ]
+  },
+  {
+   "a": "throne",
+   "b": "cgal-e",
+   "floor": "F1",
+   "kind": "door",
+   "pt": [
+    33,
+    -20.5
+   ]
+  },
+  {
+   "a": "feast",
+   "b": "cgal-s",
+   "floor": "F1",
+   "kind": "door",
+   "pt": [
+    21,
+    -29
+   ]
+  },
+  {
+   "a": "feast",
+   "b": "lgallery",
+   "floor": "F1",
+   "kind": "door",
+   "pt": [
+    5,
+    -29
+   ]
+  },
+  {
+   "a": "feast",
+   "b": "c1-F1",
+   "floor": "F1",
+   "kind": "door",
+   "pt": [
+    33,
+    -33.5
+   ]
+  },
+  {
+   "a": "c2-F2",
+   "b": "study",
+   "floor": "F2",
+   "kind": "door",
+   "pt": [
+    6,
+    -10
+   ]
+  },
+  {
+   "a": "study",
+   "b": "library",
+   "floor": "F2",
+   "kind": "door",
+   "pt": [
+    13,
+    -6
+   ]
+  },
+  {
+   "a": "library",
+   "b": "minstrels",
+   "floor": "F2",
+   "kind": "door",
+   "pt": [
+    21,
+    -1.5
+   ]
+  },
+  {
+   "a": "minstrels",
+   "b": "c0-F2",
+   "floor": "F2",
+   "kind": "door",
+   "pt": [
+    33,
+    -1.5
+   ]
+  },
+  {
+   "a": "c2-F3",
+   "b": "bath",
+   "floor": "F3",
+   "kind": "door",
+   "pt": [
+    6,
+    -10
+   ]
+  },
+  {
+   "a": "bath",
+   "b": "guest1",
+   "floor": "F3",
+   "kind": "door",
+   "pt": [
+    13,
+    -6
+   ]
+  },
+  {
+   "a": "guest1",
+   "b": "bed",
+   "floor": "F3",
+   "kind": "door",
+   "pt": [
+    21,
+    -6
+   ]
+  },
+  {
+   "a": "bed",
+   "b": "c0-F3",
+   "floor": "F3",
+   "kind": "door",
+   "pt": [
+    33,
+    -6
+   ]
+  },
+  {
+   "a": "c2-F2",
+   "b": "steward",
+   "floor": "F2",
+   "kind": "door",
+   "pt": [
+    3,
+    -12
+   ]
+  },
+  {
+   "a": "steward",
+   "b": "nursery",
+   "floor": "F2",
+   "kind": "door",
+   "pt": [
+    5,
+    -29
+   ]
+  },
+  {
+   "a": "nursery",
+   "b": "stores",
+   "floor": "F2",
+   "kind": "door",
+   "pt": [
+    19,
+    -33.5
+   ]
+  },
+  {
+   "a": "stores",
+   "b": "c1-F2",
+   "floor": "F2",
+   "kind": "door",
+   "pt": [
+    33,
+    -33.5
+   ]
+  },
+  {
+   "a": "c0-F2",
+   "b": "sguest",
+   "floor": "F2",
+   "kind": "door",
+   "pt": [
+    37.5,
+    -12
+   ]
+  },
+  {
+   "a": "c2-R",
+   "b": "rguard",
+   "floor": "R",
+   "kind": "door",
+   "pt": [
+    6,
+    -7.5
+   ]
+  },
+  {
+   "a": "rguard",
+   "b": "serv2",
+   "floor": "R",
+   "kind": "door",
+   "pt": [
+    12,
+    -6
+   ]
+  },
+  {
+   "a": "c0-R",
+   "b": "treas-g",
+   "floor": "R",
+   "kind": "door",
+   "pt": [
+    36,
+    -10
+   ]
+  },
+  {
+   "a": "c1-R",
+   "b": "attic-front",
+   "floor": "R",
+   "kind": "door",
+   "pt": [
+    33,
+    -33.5
+   ]
+  },
+  {
+   "a": "attic-front",
+   "b": "hayloft",
+   "floor": "R",
+   "kind": "door",
+   "pt": [
+    19,
+    -33.5
+   ]
+  },
+  {
+   "a": "c2-K1",
+   "b": "armoury",
+   "floor": "K1",
+   "kind": "door",
+   "pt": [
+    6,
+    -7.5
+   ]
+  },
+  {
+   "a": "c0-K1",
+   "b": "muniment",
+   "floor": "K1",
+   "kind": "door",
+   "pt": [
+    36,
+    -10
+   ]
+  },
+  {
+   "a": "c2-K2",
+   "b": "serv3",
+   "floor": "K2",
+   "kind": "door",
+   "pt": [
+    6,
+    -7.5
+   ]
+  },
+  {
+   "a": "c0-K2",
+   "b": "kcloset",
+   "floor": "K2",
+   "kind": "door",
+   "pt": [
+    36,
+    -10
+   ]
+  },
+  {
+   "a": "c0-K3",
+   "b": "jewels",
+   "floor": "K3",
+   "kind": "door",
+   "pt": [
+    36,
+    -10
+   ]
+  },
+  {
+   "a": "c0-K4",
+   "b": "lookout",
+   "floor": "K4",
+   "kind": "door",
+   "pt": [
+    36,
+    -10
+   ]
+  },
+  {
+   "a": "serv3",
+   "b": "lookout-w",
+   "floor": "K2",
+   "kind": "stair",
+   "pt": [
+    9,
+    -1.5
+   ]
+  },
+  {
+   "a": "lookout",
+   "b": "lookout-e",
+   "floor": "K4",
+   "kind": "stair",
+   "pt": [
+    33,
+    -1.5
+   ]
+  },
+  {
+   "a": "c2-B1",
+   "b": "c2-G",
+   "floor": "B1",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c2-G",
+   "b": "c2-F1",
+   "floor": "G",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c2-F1",
+   "b": "c2-F2",
+   "floor": "F1",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c2-F2",
+   "b": "c2-F3",
+   "floor": "F2",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c2-F3",
+   "b": "c2-R",
+   "floor": "F3",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c2-R",
+   "b": "c2-K1",
+   "floor": "R",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c2-K1",
+   "b": "c2-K2",
+   "floor": "K1",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c0-G",
+   "b": "c0-F1",
+   "floor": "G",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c0-F1",
+   "b": "c0-F2",
+   "floor": "F1",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c0-F2",
+   "b": "c0-F3",
+   "floor": "F2",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c0-F3",
+   "b": "c0-R",
+   "floor": "F3",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c0-R",
+   "b": "c0-K1",
+   "floor": "R",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c0-K1",
+   "b": "c0-K2",
+   "floor": "K1",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c0-K2",
+   "b": "c0-K3",
+   "floor": "K2",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c0-K3",
+   "b": "c0-K4",
+   "floor": "K3",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c1-G",
+   "b": "c1-F1",
+   "floor": "G",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c1-F1",
+   "b": "c1-F2",
+   "floor": "F1",
+   "kind": "stair",
+   "pt": null
+  },
+  {
+   "a": "c1-F2",
+   "b": "c1-R",
+   "floor": "F2",
+   "kind": "stair",
+   "pt": null
+  }
+ ],
+ "keep": null,
+ "key": "mansion",
+ "levels": {
+  "B1": -6,
+  "F1": 6,
+  "F2": 12,
+  "F3": 18,
+  "G": 0,
+  "K1": 30,
+  "K2": 36,
+  "K3": 42,
+  "K4": 48,
+  "R": 24,
+  "T": 42
+ },
+ "marks": [
+  {
+   "floor": "B1",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    3.5,
+    -3.5
+   ]
+  },
+  {
+   "floor": "G",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    3.5,
+    -3.5
+   ]
+  },
+  {
+   "floor": "G",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    38,
+    -3.5
+   ]
+  },
+  {
+   "floor": "G",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    38,
+    -32.5
+   ]
+  },
+  {
+   "floor": "F1",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    3.5,
+    -3.5
+   ]
+  },
+  {
+   "floor": "F1",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    38,
+    -3.5
+   ]
+  },
+  {
+   "floor": "F1",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    38,
+    -32.5
+   ]
+  },
+  {
+   "floor": "F2",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    3.5,
+    -3.5
+   ]
+  },
+  {
+   "floor": "F2",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    38,
+    -3.5
+   ]
+  },
+  {
+   "floor": "F3",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    3.5,
+    -3.5
+   ]
+  },
+  {
+   "floor": "F3",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    38,
+    -3.5
+   ]
+  },
+  {
+   "floor": "F2",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    38,
+    -32.5
+   ]
+  },
+  {
+   "floor": "R",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    3.5,
+    -3.5
+   ]
+  },
+  {
+   "floor": "R",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    38,
+    -3.5
+   ]
+  },
+  {
+   "floor": "R",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    38,
+    -32.5
+   ]
+  },
+  {
+   "floor": "K1",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    3.5,
+    -3.5
+   ]
+  },
+  {
+   "floor": "K1",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    38,
+    -3.5
+   ]
+  },
+  {
+   "floor": "K2",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    3.5,
+    -3.5
+   ]
+  },
+  {
+   "floor": "K2",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    38,
+    -3.5
+   ]
+  },
+  {
+   "floor": "K3",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    38,
+    -3.5
+   ]
+  },
+  {
+   "floor": "K4",
+   "kind": "stair",
+   "label": "stair",
+   "pt": [
+    38,
+    -3.5
+   ]
+  }
+ ],
+ "rings": [],
+ "rooms": [
+  {
+   "counted": false,
+   "floor": "G",
+   "graph": true,
+   "h": 6,
+   "id": "out",
+   "label": "approach",
+   "status": "pass",
+   "y0": 0,
+   "zone": "pass"
+  },
+  {
+   "counted": false,
+   "floor": "B1",
+   "graph": false,
+   "group": "servants",
+   "h": 6,
+   "id": "c2-B1",
+   "label": "Servants' stair",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     -12
+    ],
+    [
+     0,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": -6,
+   "zone": "pass"
+  },
+  {
+   "counted": true,
+   "floor": "B1",
+   "graph": false,
+   "h": 6,
+   "id": "beer",
+   "label": "Cellar",
+   "poly": [
+    [
+     6,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     13,
+     -12
+    ],
+    [
+     6,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": -6,
+   "zone": "service"
+  },
+  {
+   "counted": true,
+   "floor": "B1",
+   "graph": false,
+   "h": 6,
+   "id": "wine",
+   "label": "Wine cellar",
+   "poly": [
+    [
+     13,
+     0
+    ],
+    [
+     33,
+     0
+    ],
+    [
+     33,
+     -12
+    ],
+    [
+     13,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": -6,
+   "zone": "service"
+  },
+  {
+   "counted": false,
+   "floor": "G",
+   "graph": false,
+   "group": "servants",
+   "h": 6,
+   "id": "c2-G",
+   "label": "Servants' stair",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     -12
+    ],
+    [
+     0,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": 0,
+   "zone": "pass"
+  },
+  {
+   "counted": true,
+   "floor": "G",
+   "graph": false,
+   "h": 6,
+   "id": "kitchen",
+   "label": "Kitchen",
+   "poly": [
+    [
+     6,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     13,
+     -12
+    ],
+    [
+     6,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 0,
+   "zone": "service"
+  },
+  {
+   "counted": true,
+   "floor": "G",
+   "graph": false,
+   "h": 6,
+   "id": "stables",
+   "label": "Stables",
+   "poly": [
+    [
+     13,
+     0
+    ],
+    [
+     33,
+     0
+    ],
+    [
+     33,
+     -12
+    ],
+    [
+     13,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 0,
+   "zone": "service"
+  },
+  {
+   "counted": false,
+   "floor": "G",
+   "graph": false,
+   "group": "grand",
+   "h": 6,
+   "id": "c0-G",
+   "label": "Grand stair",
+   "poly": [
+    [
+     33,
+     0
+    ],
+    [
+     42,
+     0
+    ],
+    [
+     42,
+     -12
+    ],
+    [
+     33,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": 0,
+   "zone": "pass"
+  },
+  {
+   "counted": true,
+   "floor": "G",
+   "graph": false,
+   "h": 6,
+   "id": "larder",
+   "label": "Pantry",
+   "poly": [
+    [
+     0,
+     -12
+    ],
+    [
+     10,
+     -12
+    ],
+    [
+     10,
+     -19
+    ],
+    [
+     0,
+     -19
+    ]
+   ],
+   "status": "open",
+   "y0": 0,
+   "zone": "service"
+  },
+  {
+   "counted": true,
+   "floor": "G",
+   "graph": false,
+   "h": 6,
+   "id": "bakehouse",
+   "label": "Bakehouse",
+   "poly": [
+    [
+     0,
+     -19
+    ],
+    [
+     10,
+     -19
+    ],
+    [
+     10,
+     -29
+    ],
+    [
+     0,
+     -29
+    ]
+   ],
+   "status": "open",
+   "y0": 0,
+   "zone": "service"
+  },
+  {
+   "counted": true,
+   "floor": "G",
+   "graph": false,
+   "h": 6,
+   "id": "solar",
+   "label": "Living room",
+   "poly": [
+    [
+     33,
+     -12
+    ],
+    [
+     42,
+     -12
+    ],
+    [
+     42,
+     -21
+    ],
+    [
+     33,
+     -21
+    ]
+   ],
+   "status": "open",
+   "y0": 0,
+   "zone": "royal"
+  },
+  {
+   "counted": true,
+   "floor": "G",
+   "graph": false,
+   "h": 6,
+   "id": "withdraw",
+   "label": "Withdrawing room",
+   "poly": [
+    [
+     33,
+     -21
+    ],
+    [
+     42,
+     -21
+    ],
+    [
+     42,
+     -29
+    ],
+    [
+     33,
+     -29
+    ]
+   ],
+   "status": "open",
+   "y0": 0,
+   "zone": "state"
+  },
+  {
+   "counted": true,
+   "floor": "G",
+   "graph": false,
+   "h": 6,
+   "id": "coach",
+   "label": "Coach house",
+   "poly": [
+    [
+     0,
+     -29
+    ],
+    [
+     19,
+     -29
+    ],
+    [
+     19,
+     -38
+    ],
+    [
+     0,
+     -38
+    ]
+   ],
+   "status": "open",
+   "y0": 0,
+   "zone": "service"
+  },
+  {
+   "counted": false,
+   "floor": "G",
+   "graph": false,
+   "h": 5,
+   "id": "gate",
+   "label": "Gate passage",
+   "poly": [
+    [
+     19,
+     -29
+    ],
+    [
+     23,
+     -29
+    ],
+    [
+     23,
+     -38
+    ],
+    [
+     19,
+     -38
+    ]
+   ],
+   "status": "pass",
+   "y0": 0,
+   "zone": "pass"
+  },
+  {
+   "counted": false,
+   "floor": "G",
+   "graph": false,
+   "h": 6,
+   "id": "entry",
+   "label": "Entrance hall",
+   "poly": [
+    [
+     23,
+     -29
+    ],
+    [
+     33,
+     -29
+    ],
+    [
+     33,
+     -38
+    ],
+    [
+     23,
+     -38
+    ]
+   ],
+   "status": "pass",
+   "y0": 0,
+   "zone": "pass"
+  },
+  {
+   "counted": false,
+   "floor": "G",
+   "graph": false,
+   "group": "front",
+   "h": 6,
+   "id": "c1-G",
+   "label": "Front stair",
+   "poly": [
+    [
+     33,
+     -29
+    ],
+    [
+     42,
+     -29
+    ],
+    [
+     42,
+     -38
+    ],
+    [
+     33,
+     -38
+    ]
+   ],
+   "status": "pass",
+   "y0": 0,
+   "zone": "pass"
+  },
+  {
+   "counted": false,
+   "floor": "G",
+   "graph": true,
+   "h": 6,
+   "id": "court",
+   "label": "Court",
+   "poly": [
+    [
+     10,
+     -12
+    ],
+    [
+     33,
+     -12
+    ],
+    [
+     33,
+     -29
+    ],
+    [
+     10,
+     -29
+    ]
+   ],
+   "status": "yard",
+   "y0": 0,
+   "zone": "yard"
+  },
+  {
+   "counted": false,
+   "floor": "F1",
+   "graph": false,
+   "group": "servants",
+   "h": 6,
+   "id": "c2-F1",
+   "label": "Servants' stair",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     -12
+    ],
+    [
+     0,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": 6,
+   "zone": "pass"
+  },
+  {
+   "counted": true,
+   "floor": "F1",
+   "graph": false,
+   "h": 6,
+   "id": "shall",
+   "label": "Dining hall",
+   "poly": [
+    [
+     6,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     21,
+     -12
+    ],
+    [
+     6,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 6,
+   "zone": "royal"
+  },
+  {
+   "counted": true,
+   "floor": "F1",
+   "graph": false,
+   "h": 6,
+   "id": "hall",
+   "label": "Great hall",
+   "poly": [
+    [
+     21,
+     0
+    ],
+    [
+     33,
+     0
+    ],
+    [
+     33,
+     -12
+    ],
+    [
+     21,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 6,
+   "zone": "state"
+  },
+  {
+   "counted": false,
+   "floor": "F1",
+   "graph": false,
+   "group": "grand",
+   "h": 6,
+   "id": "c0-F1",
+   "label": "Grand stair",
+   "poly": [
+    [
+     33,
+     0
+    ],
+    [
+     42,
+     0
+    ],
+    [
+     42,
+     -12
+    ],
+    [
+     33,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": 6,
+   "zone": "pass"
+  },
+  {
+   "counted": true,
+   "floor": "F1",
+   "graph": false,
+   "h": 6,
+   "id": "lgallery",
+   "label": "Long gallery",
+   "poly": [
+    [
+     0,
+     -12
+    ],
+    [
+     10,
+     -12
+    ],
+    [
+     10,
+     -29
+    ],
+    [
+     0,
+     -29
+    ]
+   ],
+   "status": "open",
+   "y0": 6,
+   "zone": "state"
+  },
+  {
+   "counted": true,
+   "floor": "F1",
+   "graph": false,
+   "h": 6,
+   "id": "throne",
+   "label": "Great chamber",
+   "poly": [
+    [
+     33,
+     -12
+    ],
+    [
+     42,
+     -12
+    ],
+    [
+     42,
+     -29
+    ],
+    [
+     33,
+     -29
+    ]
+   ],
+   "status": "open",
+   "y0": 6,
+   "zone": "state"
+  },
+  {
+   "counted": true,
+   "floor": "F1",
+   "graph": false,
+   "h": 6,
+   "id": "feast",
+   "label": "Feast hall",
+   "poly": [
+    [
+     0,
+     -29
+    ],
+    [
+     33,
+     -29
+    ],
+    [
+     33,
+     -38
+    ],
+    [
+     0,
+     -38
+    ]
+   ],
+   "status": "open",
+   "y0": 6,
+   "zone": "state"
+  },
+  {
+   "counted": false,
+   "floor": "F1",
+   "graph": false,
+   "group": "front",
+   "h": 6,
+   "id": "c1-F1",
+   "label": "Front stair",
+   "poly": [
+    [
+     33,
+     -29
+    ],
+    [
+     42,
+     -29
+    ],
+    [
+     42,
+     -38
+    ],
+    [
+     33,
+     -38
+    ]
+   ],
+   "status": "pass",
+   "y0": 6,
+   "zone": "pass"
+  },
+  {
+   "counted": false,
+   "floor": "F1",
+   "graph": false,
+   "h": 6,
+   "id": "cgal-n",
+   "label": "Court gallery",
+   "poly": [
+    [
+     10,
+     -12
+    ],
+    [
+     33,
+     -12
+    ],
+    [
+     33,
+     -14
+    ],
+    [
+     10,
+     -14
+    ]
+   ],
+   "status": "yard",
+   "y0": 6,
+   "zone": "yard"
+  },
+  {
+   "counted": false,
+   "floor": "F1",
+   "graph": false,
+   "h": 6,
+   "id": "cgal-s",
+   "label": "Court gallery",
+   "poly": [
+    [
+     10,
+     -27
+    ],
+    [
+     33,
+     -27
+    ],
+    [
+     33,
+     -29
+    ],
+    [
+     10,
+     -29
+    ]
+   ],
+   "status": "yard",
+   "y0": 6,
+   "zone": "yard"
+  },
+  {
+   "counted": false,
+   "floor": "F1",
+   "graph": false,
+   "h": 6,
+   "id": "cgal-w",
+   "label": "Court gallery",
+   "poly": [
+    [
+     10,
+     -14
+    ],
+    [
+     12,
+     -14
+    ],
+    [
+     12,
+     -27
+    ],
+    [
+     10,
+     -27
+    ]
+   ],
+   "status": "yard",
+   "y0": 6,
+   "zone": "yard"
+  },
+  {
+   "counted": false,
+   "floor": "F1",
+   "graph": false,
+   "h": 6,
+   "id": "cgal-e",
+   "label": "Court gallery",
+   "poly": [
+    [
+     31,
+     -14
+    ],
+    [
+     33,
+     -14
+    ],
+    [
+     33,
+     -27
+    ],
+    [
+     31,
+     -27
+    ]
+   ],
+   "status": "yard",
+   "y0": 6,
+   "zone": "yard"
+  },
+  {
+   "counted": false,
+   "floor": "F2",
+   "graph": false,
+   "group": "servants",
+   "h": 6,
+   "id": "c2-F2",
+   "label": "Servants' stair",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     -12
+    ],
+    [
+     0,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": 12,
+   "zone": "pass"
+  },
+  {
+   "counted": true,
+   "floor": "F2",
+   "graph": false,
+   "h": 6,
+   "id": "study",
+   "label": "Sitting room",
+   "poly": [
+    [
+     6,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     13,
+     -12
+    ],
+    [
+     6,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 12,
+   "zone": "royal"
+  },
+  {
+   "counted": true,
+   "floor": "F2",
+   "graph": false,
+   "h": 6,
+   "id": "library",
+   "label": "Library",
+   "poly": [
+    [
+     13,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     21,
+     -12
+    ],
+    [
+     13,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 12,
+   "zone": "royal"
+  },
+  {
+   "counted": false,
+   "floor": "F2",
+   "graph": false,
+   "h": 6,
+   "id": "minstrels",
+   "label": "Minstrels' gallery",
+   "poly": [
+    [
+     21,
+     0
+    ],
+    [
+     33,
+     0
+    ],
+    [
+     33,
+     -3
+    ],
+    [
+     21,
+     -3
+    ]
+   ],
+   "status": "pass",
+   "y0": 12,
+   "zone": "pass"
+  },
+  {
+   "counted": false,
+   "floor": "F2",
+   "graph": false,
+   "h": 6,
+   "id": "hall-up",
+   "label": "Great hall (upper part)",
+   "poly": [
+    [
+     21,
+     -3
+    ],
+    [
+     33,
+     -3
+    ],
+    [
+     33,
+     -12
+    ],
+    [
+     21,
+     -12
+    ]
+   ],
+   "status": "void",
+   "y0": 12,
+   "zone": "state"
+  },
+  {
+   "counted": false,
+   "floor": "F2",
+   "graph": false,
+   "group": "grand",
+   "h": 6,
+   "id": "c0-F2",
+   "label": "Grand stair",
+   "poly": [
+    [
+     33,
+     0
+    ],
+    [
+     42,
+     0
+    ],
+    [
+     42,
+     -12
+    ],
+    [
+     33,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": 12,
+   "zone": "pass"
+  },
+  {
+   "counted": false,
+   "floor": "F3",
+   "graph": false,
+   "group": "servants",
+   "h": 6,
+   "id": "c2-F3",
+   "label": "Servants' stair",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     -12
+    ],
+    [
+     0,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": 18,
+   "zone": "pass"
+  },
+  {
+   "counted": true,
+   "floor": "F3",
+   "graph": false,
+   "h": 6,
+   "id": "bath",
+   "label": "Bathroom",
+   "poly": [
+    [
+     6,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     13,
+     -12
+    ],
+    [
+     6,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 18,
+   "zone": "royal"
+  },
+  {
+   "counted": true,
+   "floor": "F3",
+   "graph": false,
+   "h": 6,
+   "id": "guest1",
+   "label": "Lady's chamber",
+   "poly": [
+    [
+     13,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     21,
+     -12
+    ],
+    [
+     13,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 18,
+   "zone": "royal"
+  },
+  {
+   "counted": true,
+   "floor": "F3",
+   "graph": false,
+   "h": 6,
+   "id": "bed",
+   "label": "Master bedroom",
+   "poly": [
+    [
+     21,
+     0
+    ],
+    [
+     33,
+     0
+    ],
+    [
+     33,
+     -12
+    ],
+    [
+     21,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 18,
+   "zone": "royal"
+  },
+  {
+   "counted": false,
+   "floor": "F3",
+   "graph": false,
+   "group": "grand",
+   "h": 6,
+   "id": "c0-F3",
+   "label": "Grand stair",
+   "poly": [
+    [
+     33,
+     0
+    ],
+    [
+     42,
+     0
+    ],
+    [
+     42,
+     -12
+    ],
+    [
+     33,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": 18,
+   "zone": "pass"
+  },
+  {
+   "counted": true,
+   "floor": "F2",
+   "graph": false,
+   "h": 6,
+   "id": "steward",
+   "label": "Steward's room",
+   "poly": [
+    [
+     0,
+     -12
+    ],
+    [
+     10,
+     -12
+    ],
+    [
+     10,
+     -29
+    ],
+    [
+     0,
+     -29
+    ]
+   ],
+   "status": "open",
+   "y0": 12,
+   "zone": "service"
+  },
+  {
+   "counted": true,
+   "floor": "F2",
+   "graph": false,
+   "h": 6,
+   "id": "sguest",
+   "label": "Guest bedroom",
+   "poly": [
+    [
+     33,
+     -12
+    ],
+    [
+     42,
+     -12
+    ],
+    [
+     42,
+     -29
+    ],
+    [
+     33,
+     -29
+    ]
+   ],
+   "status": "open",
+   "y0": 12,
+   "zone": "state"
+  },
+  {
+   "counted": true,
+   "floor": "F2",
+   "graph": false,
+   "h": 6,
+   "id": "nursery",
+   "label": "Children's room",
+   "poly": [
+    [
+     0,
+     -29
+    ],
+    [
+     19,
+     -29
+    ],
+    [
+     19,
+     -38
+    ],
+    [
+     0,
+     -38
+    ]
+   ],
+   "status": "open",
+   "y0": 12,
+   "zone": "royal"
+  },
+  {
+   "counted": true,
+   "floor": "F2",
+   "graph": false,
+   "h": 6,
+   "id": "stores",
+   "label": "Household stores",
+   "poly": [
+    [
+     19,
+     -29
+    ],
+    [
+     33,
+     -29
+    ],
+    [
+     33,
+     -38
+    ],
+    [
+     19,
+     -38
+    ]
+   ],
+   "status": "open",
+   "y0": 12,
+   "zone": "service"
+  },
+  {
+   "counted": false,
+   "floor": "F2",
+   "graph": false,
+   "group": "front",
+   "h": 6,
+   "id": "c1-F2",
+   "label": "Front stair",
+   "poly": [
+    [
+     33,
+     -29
+    ],
+    [
+     42,
+     -29
+    ],
+    [
+     42,
+     -38
+    ],
+    [
+     33,
+     -38
+    ]
+   ],
+   "status": "pass",
+   "y0": 12,
+   "zone": "pass"
+  },
+  {
+   "counted": false,
+   "floor": "R",
+   "graph": false,
+   "group": "servants",
+   "h": 6,
+   "id": "c2-R",
+   "label": "Servants' stair",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     -12
+    ],
+    [
+     0,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": 24,
+   "zone": "pass"
+  },
+  {
+   "counted": true,
+   "floor": "R",
+   "graph": false,
+   "h": 6,
+   "id": "rguard",
+   "label": "Guard room",
+   "poly": [
+    [
+     6,
+     0
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     12,
+     -12
+    ],
+    [
+     6,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 24,
+   "zone": "service"
+  },
+  {
+   "counted": true,
+   "floor": "R",
+   "graph": false,
+   "h": 4,
+   "id": "serv2",
+   "label": "Servants' bedrooms",
+   "poly": [
+    [
+     12,
+     0
+    ],
+    [
+     30,
+     0
+    ],
+    [
+     30,
+     -12
+    ],
+    [
+     12,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 24,
+   "zone": "service"
+  },
+  {
+   "counted": true,
+   "floor": "R",
+   "graph": false,
+   "h": 6,
+   "id": "treas-g",
+   "label": "Strong room",
+   "poly": [
+    [
+     30,
+     0
+    ],
+    [
+     36,
+     0
+    ],
+    [
+     36,
+     -12
+    ],
+    [
+     30,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 24,
+   "zone": "service"
+  },
+  {
+   "counted": false,
+   "floor": "R",
+   "graph": false,
+   "group": "grand",
+   "h": 6,
+   "id": "c0-R",
+   "label": "Grand stair",
+   "poly": [
+    [
+     36,
+     0
+    ],
+    [
+     42,
+     0
+    ],
+    [
+     42,
+     -12
+    ],
+    [
+     36,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": 24,
+   "zone": "pass"
+  },
+  {
+   "counted": true,
+   "floor": "R",
+   "graph": false,
+   "h": 4,
+   "id": "hayloft",
+   "label": "Hayloft",
+   "poly": [
+    [
+     0,
+     -29
+    ],
+    [
+     19,
+     -29
+    ],
+    [
+     19,
+     -38
+    ],
+    [
+     0,
+     -38
+    ]
+   ],
+   "status": "open",
+   "y0": 18,
+   "zone": "service"
+  },
+  {
+   "counted": false,
+   "floor": "R",
+   "graph": false,
+   "group": "front",
+   "h": 4,
+   "id": "c1-R",
+   "label": "Front stair",
+   "poly": [
+    [
+     33,
+     -29
+    ],
+    [
+     42,
+     -29
+    ],
+    [
+     42,
+     -38
+    ],
+    [
+     33,
+     -38
+    ]
+   ],
+   "status": "pass",
+   "y0": 18,
+   "zone": "pass"
+  },
+  {
+   "counted": true,
+   "floor": "R",
+   "graph": false,
+   "h": 4,
+   "id": "attic-front",
+   "label": "Front attic",
+   "poly": [
+    [
+     19,
+     -29
+    ],
+    [
+     33,
+     -29
+    ],
+    [
+     33,
+     -38
+    ],
+    [
+     19,
+     -38
+    ]
+   ],
+   "status": "open",
+   "y0": 18,
+   "zone": "service"
+  },
+  {
+   "counted": false,
+   "floor": "R",
+   "graph": false,
+   "h": 4,
+   "id": "attic-w",
+   "label": "Side attics",
+   "poly": [
+    [
+     0,
+     -12
+    ],
+    [
+     10,
+     -12
+    ],
+    [
+     10,
+     -29
+    ],
+    [
+     0,
+     -29
+    ]
+   ],
+   "status": "sealed",
+   "y0": 18,
+   "zone": "service"
+  },
+  {
+   "counted": false,
+   "floor": "R",
+   "graph": false,
+   "h": 4,
+   "id": "attic-e",
+   "label": "Side attics",
+   "poly": [
+    [
+     33,
+     -12
+    ],
+    [
+     42,
+     -12
+    ],
+    [
+     42,
+     -29
+    ],
+    [
+     33,
+     -29
+    ]
+   ],
+   "status": "sealed",
+   "y0": 18,
+   "zone": "service"
+  },
+  {
+   "counted": false,
+   "floor": "K1",
+   "graph": false,
+   "group": "servants",
+   "h": 6,
+   "id": "c2-K1",
+   "label": "Servants' stair",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     -12
+    ],
+    [
+     0,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": 30,
+   "zone": "pass"
+  },
+  {
+   "counted": true,
+   "floor": "K1",
+   "graph": false,
+   "h": 6,
+   "id": "armoury",
+   "label": "Armoury",
+   "poly": [
+    [
+     6,
+     0
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     12,
+     -12
+    ],
+    [
+     6,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 30,
+   "zone": "service"
+  },
+  {
+   "counted": true,
+   "floor": "K1",
+   "graph": false,
+   "h": 6,
+   "id": "muniment",
+   "label": "Muniment room",
+   "poly": [
+    [
+     30,
+     0
+    ],
+    [
+     36,
+     0
+    ],
+    [
+     36,
+     -12
+    ],
+    [
+     30,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 30,
+   "zone": "service"
+  },
+  {
+   "counted": false,
+   "floor": "K1",
+   "graph": false,
+   "group": "grand",
+   "h": 6,
+   "id": "c0-K1",
+   "label": "Grand stair",
+   "poly": [
+    [
+     36,
+     0
+    ],
+    [
+     42,
+     0
+    ],
+    [
+     42,
+     -12
+    ],
+    [
+     36,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": 30,
+   "zone": "pass"
+  },
+  {
+   "counted": false,
+   "floor": "K2",
+   "graph": false,
+   "group": "servants",
+   "h": 6,
+   "id": "c2-K2",
+   "label": "Servants' stair",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     -12
+    ],
+    [
+     0,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": 36,
+   "zone": "pass"
+  },
+  {
+   "counted": true,
+   "floor": "K2",
+   "graph": false,
+   "h": 6,
+   "id": "serv3",
+   "label": "Guards' bunks",
+   "poly": [
+    [
+     6,
+     0
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     12,
+     -12
+    ],
+    [
+     6,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 36,
+   "zone": "service"
+  },
+  {
+   "counted": true,
+   "floor": "K2",
+   "graph": false,
+   "h": 6,
+   "id": "kcloset",
+   "label": "Lord's closet",
+   "poly": [
+    [
+     30,
+     0
+    ],
+    [
+     36,
+     0
+    ],
+    [
+     36,
+     -12
+    ],
+    [
+     30,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 36,
+   "zone": "service"
+  },
+  {
+   "counted": false,
+   "floor": "K2",
+   "graph": false,
+   "group": "grand",
+   "h": 6,
+   "id": "c0-K2",
+   "label": "Grand stair",
+   "poly": [
+    [
+     36,
+     0
+    ],
+    [
+     42,
+     0
+    ],
+    [
+     42,
+     -12
+    ],
+    [
+     36,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": 36,
+   "zone": "pass"
+  },
+  {
+   "counted": true,
+   "floor": "K3",
+   "graph": false,
+   "h": 6,
+   "id": "jewels",
+   "label": "Jewel room",
+   "poly": [
+    [
+     30,
+     0
+    ],
+    [
+     36,
+     0
+    ],
+    [
+     36,
+     -12
+    ],
+    [
+     30,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 42,
+   "zone": "service"
+  },
+  {
+   "counted": false,
+   "floor": "K3",
+   "graph": false,
+   "group": "grand",
+   "h": 6,
+   "id": "c0-K3",
+   "label": "Grand stair",
+   "poly": [
+    [
+     36,
+     0
+    ],
+    [
+     42,
+     0
+    ],
+    [
+     42,
+     -12
+    ],
+    [
+     36,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": 42,
+   "zone": "pass"
+  },
+  {
+   "counted": true,
+   "floor": "K4",
+   "graph": false,
+   "h": 6,
+   "id": "lookout",
+   "label": "Lookout room",
+   "poly": [
+    [
+     30,
+     0
+    ],
+    [
+     36,
+     0
+    ],
+    [
+     36,
+     -12
+    ],
+    [
+     30,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 48,
+   "zone": "service"
+  },
+  {
+   "counted": false,
+   "floor": "K4",
+   "graph": false,
+   "group": "grand",
+   "h": 6,
+   "id": "c0-K4",
+   "label": "Grand stair",
+   "poly": [
+    [
+     36,
+     0
+    ],
+    [
+     42,
+     0
+    ],
+    [
+     42,
+     -12
+    ],
+    [
+     36,
+     -12
+    ]
+   ],
+   "status": "pass",
+   "y0": 48,
+   "zone": "pass"
+  },
+  {
+   "counted": false,
+   "floor": "T",
+   "graph": false,
+   "h": 5,
+   "id": "lookout-w",
+   "label": "West keep lookout",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     12,
+     -12
+    ],
+    [
+     0,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 42,
+   "zone": "service"
+  },
+  {
+   "counted": false,
+   "floor": "T",
+   "graph": false,
+   "h": 5,
+   "id": "lookout-e",
+   "label": "East keep lookout",
+   "poly": [
+    [
+     30,
+     0
+    ],
+    [
+     42,
+     0
+    ],
+    [
+     42,
+     -12
+    ],
+    [
+     30,
+     -12
+    ]
+   ],
+   "status": "open",
+   "y0": 54,
+   "zone": "service"
+  }
+ ],
+ "shapes": [
+  {
+   "floor": "G",
+   "kind": "garden",
+   "label": "Court",
+   "polys": [
+    [
+     [
+      10,
+      -12
+     ],
+     [
+      33,
+      -12
+     ],
+     [
+      33,
+      -29
+     ],
+     [
+      10,
+      -29
+     ]
+    ]
+   ]
+  }
+ ],
+ "storey": 6
+}

@@ -1,0 +1,36 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0"
+
+[[mods]]
+modId="settlements2_roads"
+version="0.1.0-alpha.1+mc1.21.1"
+displayName="Settlements 2.0: Roads"
+logoFile="logo.png"
+description='''Roads joining the settlements of Settlements 2.0, planned with the world and built as its chunks generate: royal roads between the great towns, trade roads and lanes, following the land, with bridges, fords, signposts and lantern posts at the junctions.
+
+It uses Settlements 2.0's radius (its config, settlements2-common.toml, "radius"): the roads are planned over the same area as the settlements, and a new world's loading screen waits for both, with a bar for each.
+
+Its road routing, smoothing and network code is ported from TongDaWay by hello_luckyhuang (GPL-3.0). Its lamp posts, sign posts, milestones and roadside pieces are adapted from TongDaWay (GPL-3.0) and RoadWeaver by shiroha-233 (MIT; LICENSE-RoadWeaver-MIT.txt).'''
+
+[[dependencies.settlements2_roads]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.settlements2_roads]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+
+# For now it joins Settlements 2.0's settlements and needs it (vanilla villages alone come later).
+[[dependencies.settlements2_roads]]
+    modId="settlements2"
+    type="required"
+    versionRange="[2.0.0-alpha.1,)"
+    ordering="AFTER"
+    side="BOTH"

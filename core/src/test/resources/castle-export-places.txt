@@ -1,0 +1,18 @@
+# The place the template export stood each market town's and town's castle on when its template was saved (10-30,
+# 91327ed6; the market towns' re-saved on 11-04 from the same places): x z r front wall n stretch, as
+# CastleWalls.footprints gives them (the castle's middle, its building's circumradius, its front, its wall's
+# circumradius, its sides, an oblong's stretch), to the last digit. The export stands each castle there again
+# (CastleExport, CastleWalls.KEEP_PLACE), so a re-export changes only what the code changed: the sample town has
+# moved on since, and the castle's choices go by its wall and by its blocks' places. -Ps2.newWalls=true: today's fit.
+market_town-square -6.0 167.0 37.12672385421072 0.0 59.754140852180235 4.0 0.0
+market_town-square-small -22.0 165.0 29.566030285344517 0.0 52.193447283314036 4.0 0.0
+market_town-oblong -12.0 165.0 29.141676000397837 0.0 51.769092998367356 4.0 10.303138357511289
+market_town-oblong-small -28.0 163.0 23.11827819720302 0.0 45.74569519517254 4.0 8.173545641299684
+market_town-polygon -2.0 155.0 38.202096243094175 0.0 57.97918388309081 5.0 0.0
+market_town-polygon-small -30.0 169.0 31.53889456492558 0.0 51.315982204922214 5.0 0.0
+town-square -53.0 -163.0 38.4905515185154 2.0 66.7748227659773 4.0 0.0
+town-square-small -91.0 -157.0 29.71238785479707 1.0 57.99665910225897 4.0 0.0
+town-oblong -61.0 -159.0 33.16809423347725 2.0 61.45236548093915 4.0 11.726692175763093
+town-oblong-small -79.0 -161.0 23.236786736415286 2.0 51.521057983877185 4.0 8.215444737152437
+town-polygon -61.0 -167.0 37.062369530793546 2.0 61.78372908078934 5.0 0.0
+town-polygon-small -81.0 -163.0 31.280622421045184 2.0 56.001981971040976 5.0 0.0

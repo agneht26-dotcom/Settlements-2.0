@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0"
+
+[[mods]]
+modId="settlements2"
+version="2.0.0-alpha.1+mc1.21.1"
+displayName="Settlements 2"
+logoFile="logo.png"
+description='''Realms of cities, towns, villages and pillager lands generated with the world: walls, districts, roads and life. Its city planner is a port of watabou's Medieval Fantasy City Generator (GPL-3.0).'''
+
+[[mixins]]
+config="settlements2.mixins.json"
+
+[[dependencies.settlements2]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.settlements2]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"

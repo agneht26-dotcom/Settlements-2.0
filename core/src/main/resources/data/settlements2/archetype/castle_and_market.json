@@ -1,0 +1,58 @@
+{
+  "id": "settlements2:castle_and_market",
+  "name": "Castle and market",
+  "_comment": "A castle on a hill at the edge; the town spills down to its market (Burg).",
+  "tiers": [
+    "market_town",
+    "town",
+    "city",
+    "capital"
+  ],
+  "weight": 12,
+  "requires": {
+    "peak": {
+      "min_prominence": 12,
+      "max_distance": 1.5
+    }
+  },
+  "fit": {
+    "hilly": 1.3
+  },
+  "centre": "hill_foot",
+  "seeds": {
+    "pattern": "spiral"
+  },
+  "growth": {
+    "mode": "distance",
+    "slope": 20,
+    "river_crossing": 4
+  },
+  "rings": {
+    "count": {
+      "market_town": 1,
+      "town": 1,
+      "city": [
+        1,
+        2
+      ],
+      "capital": [
+        2,
+        3
+      ]
+    }
+  },
+  "citadel": {
+    "chance": 1.0,
+    "placement": "toward_peak"
+  },
+  "plaza": 1.0,
+  "bridges": [
+    1,
+    2
+  ],
+  "gates": [
+    2,
+    4
+  ],
+  "merge": 0.5
+}

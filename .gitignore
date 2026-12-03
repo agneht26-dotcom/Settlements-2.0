@@ -1,0 +1,35 @@
+# Gradle / build output
+.gradle/
+build/
+out/
+run/
+runs/
+logs/
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Python
+__pycache__/
+
+# Local paths on the user's PC (LOCAL.md): never committed
+local.properties
+
+# The building handout zip (made by tools/handout/make_handout.py)
+docs/handout/*.zip
+# the user's Gemini reference packs (large pictures, kept out of git)
+docs/references/gemini/
+
+# The code map (graphify) and Claude Code's local folder: never committed
+graphify-out/
+.claude/

@@ -1,0 +1,63 @@
+{
+  "id": "settlements2:acropolis",
+  "name": "Terraced acropolis",
+  "_comment": "Tiers on the contours, each walled; the citadel on top (Minas Tirith).",
+  "tiers": [
+    "town",
+    "city",
+    "capital"
+  ],
+  "weight": 25,
+  "requires": {
+    "peak": {
+      "min_prominence": 25,
+      "max_distance": 1.0
+    }
+  },
+  "centre": "peak",
+  "seeds": {
+    "pattern": "spiral"
+  },
+  "growth": {
+    "mode": "height",
+    "slope": 30,
+    "river_crossing": 3
+  },
+  "rings": {
+    "count": {
+      "town": 2,
+      "city": [
+        2,
+        3
+      ],
+      "capital": [
+        3,
+        4
+      ]
+    }
+  },
+  "citadel": {
+    "chance": 1.0,
+    "placement": "centre"
+  },
+  "plaza": 0.0,
+  "bridges": [
+    1,
+    1
+  ],
+  "gates": [
+    2,
+    3
+  ],
+  "merge": 0.4,
+  "wards": {
+    "craftsmen": 25,
+    "merchant": 5,
+    "patriciate": 8,
+    "slum": 6,
+    "cathedral": 2,
+    "administration": 1,
+    "military": 4,
+    "park": 2
+  }
+}

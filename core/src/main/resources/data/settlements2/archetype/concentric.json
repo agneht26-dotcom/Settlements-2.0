@@ -1,0 +1,53 @@
+{
+  "id": "settlements2:concentric",
+  "name": "Concentric",
+  "_comment": "Spiral patches, radial arteries, rings grown outward (Nordlingen, Carcassonne).",
+  "tiers": [
+    "market_town",
+    "town",
+    "city",
+    "capital"
+  ],
+  "weight": 10,
+  "fit": {
+    "flat": 1.5,
+    "hilly": 0.7
+  },
+  "centre": "flat",
+  "seeds": {
+    "pattern": "spiral"
+  },
+  "growth": {
+    "mode": "distance",
+    "slope": 30,
+    "river_crossing": 3
+  },
+  "rings": {
+    "count": {
+      "market_town": 1,
+      "town": 1,
+      "city": [
+        1,
+        2
+      ],
+      "capital": [
+        2,
+        3
+      ]
+    }
+  },
+  "citadel": {
+    "chance": 0.6,
+    "placement": "high_edge"
+  },
+  "plaza": 1.0,
+  "bridges": [
+    1,
+    2
+  ],
+  "gates": [
+    3,
+    6
+  ],
+  "merge": 0.6
+}

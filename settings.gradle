@@ -1,0 +1,21 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'settlements2'
+
+// The planner and the preview need nothing but Maven Central. The mod itself needs NeoForge's maven: build it in CI,
+// or here with -Ps2.coreOnly=true left off once maven.neoforged.net is reachable.
+include 'core', 'preview'
+if (!providers.gradleProperty('s2.coreOnly').map { it.toBoolean() }.getOrElse(false)) {
+    include 'neoforge'
+    // Settlements 2.0: Roads (ROADS.md §11.7, R15): its own mod and jar, on Settlements 2's planner (its core is in
+    // Settlements 2's jar).
+    include 'roads'
+}

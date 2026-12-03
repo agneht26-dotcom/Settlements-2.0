@@ -1,0 +1,69 @@
+{
+  "id": "settlements2:harbour",
+  "name": "Harbour crescent",
+  "_comment": "Wards wrapped round a bay: quays, a sea wall, shipyards (King's Landing).",
+  "tiers": [
+    "market_town",
+    "town",
+    "city",
+    "capital"
+  ],
+  "weight": 20,
+  "requires": {
+    "water": {
+      "max_distance": 1.2,
+      "sea": true
+    }
+  },
+  "fit": {
+    "sea": 1.5
+  },
+  "centre": "shore",
+  "seeds": {
+    "pattern": "spiral"
+  },
+  "growth": {
+    "mode": "shore",
+    "slope": 30,
+    "river_crossing": 3
+  },
+  "rings": {
+    "count": {
+      "market_town": 1,
+      "town": 1,
+      "city": [
+        1,
+        2
+      ],
+      "capital": [
+        2,
+        3
+      ]
+    }
+  },
+  "citadel": {
+    "chance": 0.7,
+    "placement": "high_edge"
+  },
+  "plaza": 1.0,
+  "bridges": [
+    1,
+    2
+  ],
+  "gates": [
+    2,
+    5
+  ],
+  "merge": 0.6,
+  "wards": {
+    "craftsmen": 30,
+    "merchant": 8,
+    "docks": 10,
+    "patriciate": 3,
+    "slum": 6,
+    "cathedral": 1,
+    "administration": 1,
+    "military": 2,
+    "park": 1
+  }
+}

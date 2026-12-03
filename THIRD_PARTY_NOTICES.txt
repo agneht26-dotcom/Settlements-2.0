@@ -1,0 +1,59 @@
+Settlements 2 - third-party notices
+
+Settlements 2 and Settlements 2.0: Roads are licensed under the GNU General Public License v3.0 (see LICENSE).
+
+Libraries:
+  JTS Topology Suite 1.20 (https://github.com/locationtech/jts) - Eclipse Public License 2.0 / Eclipse Distribution
+      License 1.0 (BSD-style; used under the EDL) - polygon operations for blocks and lots; carried in the mod jar
+      (nested jar); the EDL text is in LICENSES/JTS-EDL-1.0.txt.
+  Gson 2.10.1 - Apache License 2.0 - recipe files; provided by Minecraft, not carried.
+
+watabou's TownGeneratorOS (Medieval Fantasy City Generator)
+  https://github.com/watabou/TownGeneratorOS - Copyright (c) watabou - GNU General Public License v3.0.
+  core/src/main/java/com/settlements2/core/watabou/** is a Java port of its geom, building and wards code, modified
+  for Settlements 2 in 2026 (each changed file says so; the changes are marked "S2:"; DocksWard and WaterWard are new);
+  preview/src/main/java/com/settlements2/preview/MapRenderer.java follows its CityMap drawing.
+
+Settlements 1.0's imported building pieces (Valarian Conquest, Iron's Spells, Village Taverns, Highwall Barracks,
+downloaded schematics) are not shipped: Settlements 2's structures are its own templates (data/settlements2/prebuilt).
+
+Ported from TongDaWay by hello_luckyhuang (GNU General Public License v3.0, https://github.com/Hello-LuckyHuang/TongDaWayMod),
+road planning code, modified for Settlements 2 in 2026:
+  core/src/main/java/com/settlements2/core/road/Route.java  its AStarPathfinder;
+  core/src/main/java/com/settlements2/core/road/Smooth.java  its PathSmoother's Douglas-Peucker pass;
+  core/src/main/java/com/settlements2/core/road/Profile.java  its RoutePlanner height pipeline (lockEnds,
+      markCliffBridges, the moving average, followGround, limitGrade, score), on 1-block points;
+  core/src/main/java/com/settlements2/core/road/RoadMerge.java  after its RoadMerger, on our own road lines;
+  core/src/main/java/com/settlements2/core/road/FutureGround.java and RoadChunk.java follow its groundAt and banks;
+  neoforge/src/main/java/com/settlements2/mixin/BiomeSnowMixin.java follows its BiomeSnowMixin (no snow on paving).
+
+Adapted from TongDaWay by hello_luckyhuang (GNU General Public License v3.0):
+  roads/src/main/resources/data/settlements2_roads/structure/hub_{normal,cold,hot}.nbt  the road hubs: its crossroads
+      pavilion (data/tongdaway/structure/cross/large_cross_0.nbt), modified 2026-11-12 by a script of ours:
+      its blocks swapped for each climate, a well added in its middle, its entrances paved flush, its empty top dropped.
+
+Adapted from TongDaWay by hello_luckyhuang (GNU General Public License v3.0), LIST-38 1j.6 (roadside posts):
+  roads/src/main/resources/data/settlements2_roads/structure/{lamp_city,lamp_town,signpost}_{normal,cold,hot}.nbt
+      (and the towns' lamp_city and lamp_town in neoforge/src/main/resources/data/settlements2/structure/)
+      its lamp/streetlight_2.nbt, lamp/streetlight_0.nbt and sign/sign_0.nbt, their blocks swapped for each climate
+      (sign texts blanked and waxed, the sign post's slab dropped), made by a script of ours;
+  milestone, shrine, well, cart and picnic _{normal,cold,hot}.nbt  rebuilt by a script of ours from the
+      layouts in its code (worldgen/RoadDecor.java: milestone, shrine, well, cart, picnic), which has no templates;
+      the shrine has no cross.
+
+Adapted from RoadWeaver by shiroha-233 (MIT License, Copyright (c) 2025 shiroha-233; its own notice credits
+settlement-roads-new by Countered, CC0), LIST-38 1j.6:
+  roads/src/main/resources/data/settlements2_roads/structure/{bench,campfire}_{normal,cold,hot}.nbt  its
+      roadside/small/roadside_bench.nbt and small_campfire.nbt, in each climate's wood (the bench turned to face the road);
+  roads/src/main/resources/data/settlements2_roads/structure/lamp_village_{normal,cold,hot}.nbt  the lantern on a stone
+      brick of its FallbackLanternDecoration, in each climate's stone (also the towns' lamp_village in
+      neoforge/src/main/resources/data/settlements2/structure/).
+  The MIT permission notice is in LICENSES/RoadWeaver-MIT.txt, carried in both jars.
+
+Ideas only, no code taken (the techniques were re-implemented from their descriptions):
+  GDMC (Generative Design in Minecraft) entries: williamcwi (ground rounding, palisades following the ground), the 2026
+  winner Merge Conflict (no wall where a cliff defends the town; that repository has no licence, so ideas only),
+  and other GDMC entries; Create Infinite Railways (bridge rules); The Lost Cities; Moog's mineshafts;
+  Abridged by Apollo (CelestiumMC, https://github.com/CelestiumMC/abridged, MIT as listed on Modrinth and CurseForge):
+  its way of finding a crossing, two banks of about one height with a gap between them spanned straight
+  (core/src/main/java/com/settlements2/core/road/RouteSpan.java); none of its code or templates is used.

@@ -1,0 +1,142 @@
+apply plugin: 'java-library'
+
+dependencies {
+    // Recipes are JSON. Minecraft 1.21.1 ships this same Gson, so the mod jar does not carry it.
+    api 'com.google.code.gson:gson:2.10.1'
+    // Robust polygon operations for blocks and lots (PLAN §2). EPL-2.0 / EDL-1.0; the mod jar carries it (jar-in-jar).
+    api 'org.locationtech.jts:jts-core:1.20.0'
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    // (The castle workbench, tag "bench", and the castle probe, tag "probe", run only from their own tasks below.)
+    useJUnitPlatform {
+        excludeTags 'bench', 'probe', 'export'
+    }
+    // The tests plan whole towns and lay out their chunks: 14 test classes side by side (the user, 2026-10-19: "14 threads
+    // only ... make the current the default and don't go back to 1 thread"), since 2026-11-09 in ONE JVM of 12 GB (with
+    // Gradle's 2 GB inside the user's 16 GB), JUnit running a class on each of 14 threads, each free thread taking the next
+    // class: Gradle's 14 processes of 1 GB each were dealt their classes in turn up front and never shared them, so the
+    // suite (341 minutes of classes, 24 if evenly shared) took 42 minutes, a few processes running on long after the rest.
+    // A class's tests stay on its one thread; the switches tests turn (CastleWalls.prebuiltHere, GroundPlan.TERRACES) are
+    // per thread.
+    // Since 2026-12-01 4 threads and 6 GB (the user: "continue, but only use 4 threads and 6 gb of ram"; 2026-11-29 evening to
+    // 12-01 10 threads and 10 GB, that morning 4 and 8 GB, 2026-11-25 to 11-29 14 and 16 GB): the JVM 3 GB, its other memory capped (Gradle's 1.5 GB
+    // beside it, and each JVM's own memory beyond its heap) seeing 4 processors, and kept on 4 logical processors
+    // (tools/claude/cpu-cap.ps1, run by testslot.sh and pipeline.sh)
+    // (its pools, parallel streams and GC sized by it), JUnit running 4 classes at once. -Ps2.testHeap and -Ps2.testThreads
+    // change them for one run (within the user's cap).
+    maxParallelForks = 1
+    maxHeapSize = (findProperty('s2.testHeap') ?: '3g')
+    jvmArgs '-Xss16m', '-XX:MaxMetaspaceSize=256m', '-XX:ReservedCodeCacheSize=128m', "-XX:ActiveProcessorCount=${findProperty('s2.testThreads') ?: '4'}"
+    // (Each settlement planned once in the run and shared by the classes that plan it again: PlanCache, tests only.)
+    systemProperty 's2.planCache', 'true'
+    // (The slowest classes first, from the last measured times, so none is left running alone at the end: SlowFirst.)
+    systemProperty 'junit.jupiter.testclass.order.default', 'com.settlements2.core.SlowFirst'
+    systemProperty 'junit.jupiter.execution.parallel.enabled', 'true'
+    systemProperty 'junit.jupiter.execution.parallel.mode.default', 'same_thread'
+    systemProperty 'junit.jupiter.execution.parallel.mode.classes.default', 'concurrent'
+    systemProperty 'junit.jupiter.execution.parallel.config.strategy', 'fixed'
+    systemProperty 'junit.jupiter.execution.parallel.config.fixed.parallelism', (findProperty('s2.testThreads') ?: '4').toString()
+    systemProperty 'junit.jupiter.execution.parallel.config.fixed.max-pool-size', (findProperty('s2.testThreads') ?: '4').toString()
+    // Two tiers (the user's pick of 2026-11-25, "Quick tests, then install"; docs/picks/build-speed-2026-11-25.json):
+    // -Ps2.tests=quick runs the classes that took under two minutes in test-times.txt (and any not in it yet),
+    // -Ps2.tests=slow the others; unset, all of them. tools/claude/pipeline.sh installs after the quick tier and one
+    // smoke run, then runs the slow tier and the other smoke runs.
+    def tier = findProperty('s2.tests')
+    if (tier == 'quick' || tier == 'slow') {
+        def slow = file('src/test/resources/test-times.txt').readLines()
+            .findAll { !it.startsWith('#') && it.trim() }
+            .collect { it.trim().split(' ') }
+            .findAll { it.length == 2 && it[1].toInteger() >= 120 }
+            .collect { it[0].replace('.', '/') }
+        slow.each {
+            if (tier == 'quick') {
+                exclude "${it}.class", "${it}\$*.class"
+            } else {
+                include "${it}.class", "${it}\$*.class"
+            }
+        }
+    }
+}
+
+// The castle workbench (Castles v2, W1: HANDOFF-CASTLES-V2.md): builds castles alone at every size, in every climate and
+// of every shape, and renders each from the blocks the code emits into build/claude/renders. One JVM running its cases
+// on up to 4 threads (Gradle forks per class), 3 GB at most (with Gradle's 1.5 GB, inside the user's 6 GB in total of 2026-12-01). Pick the
+// cases with -Ps2.bench=capital,city-cold (any words of a case's name; all when left out).
+tasks.register('castleBench', Test) {
+    description = 'Renders castles of every size, climate and shape into build/claude/renders.'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'bench'
+    }
+    maxHeapSize = (findProperty('s2.testHeap') ?: '3g')
+    jvmArgs '-XX:MaxMetaspaceSize=256m', '-XX:ReservedCodeCacheSize=128m', "-XX:ActiveProcessorCount=${findProperty('s2.testThreads') ?: '4'}"
+    systemProperty 's2.bench', providers.gradleProperty('s2.bench').getOrElse('')
+    systemProperty 's2.seeds', providers.gradleProperty('s2.seeds').getOrElse('2')
+    systemProperty 's2.zoom', providers.gradleProperty('s2.zoom').getOrElse('')
+    systemProperty 's2.dump', providers.gradleProperty('s2.dump').getOrElse('')
+    systemProperty 's2.column', providers.gradleProperty('s2.column').getOrElse('')
+    systemProperty 's2.heights', providers.gradleProperty('s2.heights').getOrElse('')
+    systemProperty 's2.variant', providers.gradleProperty('s2.variant').getOrElse('')
+    systemProperty 's2.mock', providers.gradleProperty('s2.mock').getOrElse('')
+    systemProperty 's2.cutUp', providers.gradleProperty('s2.cutUp').getOrElse('0')
+    systemProperty 's2.prebuilt', providers.gradleProperty('s2.prebuilt').getOrElse('false')
+    systemProperty 's2.walkAt', providers.gradleProperty('s2.walkAt').getOrElse('')
+    systemProperty 's2.renders', layout.buildDirectory.dir('claude/renders').get().asFile.absolutePath
+    testLogging {
+        showStandardStreams = true
+    }
+    outputs.upToDateWhen { false }
+}
+
+// The castle templates' export (Castles v2 P10b): each variant planned on flat land, written as a template into
+// build/claude/templates, read back, checked against what it was made from and drawn. -Ps2.export=market-oblong-hot,capital
+// (any words of a variant's name; all when left out).
+tasks.register('castleExport', Test) {
+    description = 'Exports the castle templates into build/claude/templates.'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'export'
+    }
+    maxHeapSize = (findProperty('s2.testHeap') ?: '3g')
+    jvmArgs '-XX:MaxMetaspaceSize=256m', '-XX:ReservedCodeCacheSize=128m', "-XX:ActiveProcessorCount=${findProperty('s2.testThreads') ?: '4'}"
+    systemProperty 's2.export', providers.gradleProperty('s2.export').getOrElse('')
+    systemProperty 's2.turn', providers.gradleProperty('s2.turn').getOrElse('0')
+    systemProperty 's2.roof', providers.gradleProperty('s2.roof').getOrElse('')
+    systemProperty 's2.newWalls', providers.gradleProperty('s2.newWalls').getOrElse('false')
+    systemProperty 's2.rooms', providers.gradleProperty('s2.rooms').getOrElse('false')
+    systemProperty 's2.save', providers.gradleProperty('s2.save').map { file('src/main/resources/data/settlements2/castles').absolutePath }.getOrElse('')
+    systemProperty 's2.templates', layout.buildDirectory.dir('claude/templates').get().asFile.absolutePath
+    testLogging {
+        showStandardStreams = true
+    }
+    outputs.upToDateWhen { false }
+}
+
+// The castle probe (Castles v2, step 2): settlements of every size with a castle, on every test terrain, four seeds;
+// each castle wall checked for its building and its gate's way out (build/claude/probe.txt).
+tasks.register('castleProbe', Test) {
+    description = 'Checks the castle of every size on every test terrain (build/claude/probe.txt).'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'probe'
+    }
+    maxHeapSize = (findProperty('s2.testHeap') ?: '3g')
+    jvmArgs '-XX:MaxMetaspaceSize=256m', '-XX:ReservedCodeCacheSize=128m', "-XX:ActiveProcessorCount=${findProperty('s2.testThreads') ?: '4'}"
+    systemProperty 's2.renders', layout.buildDirectory.dir('claude/renders').get().asFile.absolutePath
+    systemProperty 's2.prebuilt', providers.gradleProperty('s2.prebuilt').getOrElse('false')
+    systemProperty 's2.dump', providers.gradleProperty('s2.dump').getOrElse('town,oblong,temperate,-45,172')
+    testLogging {
+        showStandardStreams = true
+    }
+    outputs.upToDateWhen { false }
+}

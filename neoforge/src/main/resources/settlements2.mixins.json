@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.settlements2.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ChunkGeneratorMixin",
+    "CarverMixin",
+    "PlacedFeatureMixin",
+    "ConfiguredFeatureMixin",
+    "StructureStartMixin",
+    "BiomeSnowMixin"
+  ],
+  "client": [
+    "client.LevelLoadingScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
